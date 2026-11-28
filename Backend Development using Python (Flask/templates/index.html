@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>Student Result Portal</title></head>
+<body>
+    <h1>Student Result Portal</h1>
+    <p><a href="/about">About this application</a></p>
+    <form action="/result" method="post">
+        <label for="name">Student Name:</label>
+        <input id="name" name="name" required>
+        <label for="marks">Marks (0–100):</label>
+        <input id="marks" name="marks" type="number" min="0" max="100" step="any" required>
+        <button type="submit">Process Result</button>
+    </form>
+</body>
+</html>

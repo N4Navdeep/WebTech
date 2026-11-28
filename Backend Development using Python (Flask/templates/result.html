@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>Result</title></head>
+<body>
+    <h1>Processed Result</h1>
+    {% if error %}
+        <p>{{ error }}</p>
+    {% else %}
+        <p>Student: {{ name }}</p>
+        <p>Marks: {{ marks }}</p>
+        <p>Status: {{ status }}</p>
+    {% endif %}
+    <a href="/">Go Back</a>
+</body>
+</html>
