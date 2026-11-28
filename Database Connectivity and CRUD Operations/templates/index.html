@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>Student Records</title></head>
+<body>
+    <h1>Student Records – SQLite CRUD</h1>
+    <h2>Add Student</h2>
+    <form method="post">
+        <input name="name" placeholder="Student name" required>
+        <input name="email" type="email" placeholder="Email" required>
+        <input name="course" placeholder="Course" required>
+        <button type="submit">Add Student</button>
+    </form>
+    <h2>All Students</h2>
+    <table border="1" cellpadding="8">
+        <tr><th>ID</th><th>Name</th><th>Email</th><th>Course</th><th>Actions</th></tr>
+        {% for student in students %}
+        <tr>
+            <td>{{ student.id }}</td><td>{{ student.name }}</td>
+            <td>{{ student.email }}</td><td>{{ student.course }}</td>
+            <td>
+                <a href="{{ url_for('edit', student_id=student.id) }}">Edit</a>
+                <form action="{{ url_for('delete', student_id=student.id) }}" method="post" style="display:inline">
+                    <button type="submit">Delete</button>
+                </form>
+            </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5">No records found.</td></tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
